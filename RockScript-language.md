@@ -2,7 +2,7 @@ RockScript is based on JavaScript.
 
 More precise, it's based on ECMAScript 5.1, parsed by [this Antlr grammar](https://github.com/antlr/grammars-v4/tree/master/ecmascript).
 
-At the moment, only a very limited subset is supported:
+At the moment, only a very limited subset is supported.
 
 ## system
 The `system` variable is made available to every script.  It provides a mechanism to import actions, access the script input and (over time) other interactions with the runtime server environment.
@@ -27,6 +27,11 @@ To learn about how to add actions to the engine, see
 ## Supported language constructs
 
 This section explains which parts of JavaScript are supported in RockScript
+
+#### Script
+
+Just like in other JavaScript environments, the script text is executed as a 
+list of statements that are executed sequential.
 
 #### Variable declaration statement
 Examples
