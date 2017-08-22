@@ -17,8 +17,8 @@ var http = system.import('rockscript.io/http');
 
 To learn about how to add activities to the engine, see
 
- * [[Adding activities over HTTP]]
- * [[Adding activities in Java]]
+ * [[Activities over HTTP]]
+ * [[Activities in Java]]
 
 #### input
 
