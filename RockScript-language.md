@@ -5,7 +5,7 @@ More precise, it's based on ECMAScript 5.1, parsed by [this Antlr grammar](https
 At the moment, only a very limited subset is supported.
 
 ## system
-The `system` variable is made available to every script.  It provides a mechanism to import actions, access the script input and (over time) other interactions with the runtime server environment.
+The `system` variable is made available to every script.  It provides a mechanism to import activities, access the script input and (over time) other interactions with the runtime server environment.
 
 #### import
 E.g.
@@ -15,10 +15,10 @@ var http = system.import('rockscript.io/http');
 
 `system.import(url)` returns a script object that exposes activities as functions.
 
-To learn about how to add actions to the engine, see
+To learn about how to add activities to the engine, see
 
- * [[Adding actions over HTTP]]
- * [[Plug in actions in Java]]
+ * [[Adding activities over HTTP]]
+ * [[Adding activities in Java]]
 
 #### input
 
@@ -51,4 +51,4 @@ Or a combination of the above
 ```
 variableName.propertyName(arg0, arg1)['field'].anotherPropertyName;
 ```
-Note that for function/action invocations, any number of args is allowed.
+Note that for function/activity invocations, any number of args is allowed.
