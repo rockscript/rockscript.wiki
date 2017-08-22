@@ -17,14 +17,14 @@ var http = system.import('rockscript.io/http');
 
 To learn about how to add actions to the engine, see
 
- * Plug in actions over HTTP
- * Plug in actions in Java
+ * [[Adding actions over HTTP]]
+ * [[Plug in actions in Java]]
 
 #### input
 
 `var countryCode = system.input.countryCode;`
 
-## Language coverage
+## Supported language constructs
 
 This section explains which parts of JavaScript are supported in RockScript
 
