@@ -1,4 +1,5 @@
 RockScript is based on JavaScript. 
+
 More precise, it's based on ECMAScript 5.1, parsed by [this Antlr grammar](https://github.com/antlr/grammars-v4/tree/master/ecmascript).
 
 At the moment, only a very limited subset is supported:
@@ -13,6 +14,11 @@ var http = system.import('rockscript.io/http');
 ```
 
 `system.import(url)` returns a script object that exposes activities as functions.
+
+To learn about how to add actions to the engine, see
+
+ * Plug in actions over HTTP
+ * Plug in actions in Java
 
 #### input
 
