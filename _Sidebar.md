@@ -1,7 +1,7 @@
 #### [Home / Readme](..)
 
-##### [[RockScript language]]
+#### [[RockScript language]]
 
-###### [[Adding activities over HTTP]]
+#### [[Activities over HTTP]]
 
-####### [[Adding activities in Java]]
+#### [[Activities in Java]]
