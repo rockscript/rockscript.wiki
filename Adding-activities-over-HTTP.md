@@ -1,25 +1,25 @@
-The simplest way to add actions to the RockScript engine is over HTTP.
+The simplest way to add activities to the RockScript engine is over HTTP.
 
 All you have to do is to create a service that is able to serve HTTP POST requests with the following pattern:
 
 ```
-http://server:port/path/{actionName}
+http://server:port/path/{activityName}
 ```
 
-Once you have that running, you can import actions from this action worker like this
+Once you have that running, you can import activities from this activity worker like this
 
 ```
 var yourService = system.import('server:port/path');
 ```
 
-Further in the script you can invoke actions like a normal function:
+Further in the script you can invoke activities like a normal function:
 ```
-yourService.yourAction(arg0, 'arg1', localVar.arg2());
+yourService.yourActivity(arg0, 'arg1', localVar.arg2());
 ```
 
-Each time an action is started, your action worker will be called with the following HTTP request that looks like this:
+Each time an activity is started, your activity worker will be called with the following HTTP request that looks like this:
 ```
-POST http://server:port/path/{actionName}
+POST http://server:port/path/{activityName}
 Content-Type: application/json
 { scriptExecutionId: "se98237",
   executionId: "e9",
@@ -29,7 +29,7 @@ Content-Type: application/json
 
 Your service can respond in 1 of 2 ways: 
 
-**1) I have received the notification to start the action, I'll call you back when it's done.**
+**1) I have received the notification to start the activity, I'll call you back when it's done.**
 
 Then the response should look like this:
 
@@ -38,9 +38,9 @@ Then the response should look like this:
 Content-Type: application/json
 { ended: false }
 ```
-Later, then the action is completed, the action worker should call back to the server with a request that looks like this:
+Later, then the activity is completed, the activity worker should call back to the server with a request that looks like this:
 ```
-POST http://RockScriptServer:port/endAction
+POST http://RockScriptServer:port/endActivity
 Content-Type: application/json
 { scriptExecutionId: "se98237",
   executionId: "e9",
@@ -53,9 +53,9 @@ Content-Type: application/json
 
 The result is optional and can be any value.  
 If the `Content-Type` is set to `application/json`, then the result is parsed as JSON and the JSON value will be made available as a JSON object.
-For any other `Content-Type`, a string is returned as the return value of the action.
+For any other `Content-Type`, a string is returned as the return value of the activity.
 
-**2) The action is done, please continue the script.**
+**2) The activity is done, please continue the script.**
 
 Then the response should look like this:
 
@@ -67,4 +67,4 @@ Content-Type: application/json
 }
 ```
 
-The action completes, the result is passed as the return value and the script continues.
+The activity completes, the result is passed as the return value and the script continues.
