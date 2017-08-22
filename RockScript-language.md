@@ -30,8 +30,8 @@ This section explains which parts of JavaScript are supported in RockScript
 
 #### Script
 
-Just like in other JavaScript environments, the script text is executed as a 
-list of statements that are executed sequential.
+Just like in JavaScript environments, the full script text itself is considered a block and 
+the list of statements are executed sequential.
 
 #### Variable declaration statement
 Examples
