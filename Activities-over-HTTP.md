@@ -27,7 +27,7 @@ Content-Type: application/json
 }
 ```
 
-Your service can respond in 1 of 2 ways: 
+Your activity worker can respond to this request in 1 of 2 ways: 
 
 **1) I have received the notification to start the activity, I'll call you back when it's done.**
 
@@ -35,8 +35,6 @@ Then the response should look like this:
 
 ```
 200 OK
-Content-Type: application/json
-{ ended: false }
 ```
 Later, then the activity is completed, the activity worker should call back to the server with a request that looks like this:
 ```
