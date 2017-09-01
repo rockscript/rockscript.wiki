@@ -1,6 +1,6 @@
-#### [Home / Readme / Introduction](..)
+#### [Readme / Introduction](..)
 
-#### [[Example]]
+#### [[Tutorial by example]]
 
 #### [[RockScript language]]
 
