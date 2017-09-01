@@ -6,7 +6,7 @@
 
 #### [[RockScript API]]
 
-#### [[Activity Workers]]
+#### [[Activities]]
 
 #### [[Activities over HTTP]]
 
