@@ -4,11 +4,6 @@
  * Maven 3.3.9 (to build the engine)
  * NodeJS 7.7.1 (to run the example)
 
-#### The approval example setup
-
-![RockScript](img/approval-setup.png)
-
-
 #### Installing RockScript
 
 **`rock`** is the command line tool to work with RockScript.
@@ -65,6 +60,10 @@ You should see output like this
 
 _**Limitation**: Bear in mind that for now, this only has an in-memory event store.
 So each time you reboot the server, it looses all it's scripts and script executions._
+
+#### The approval example setup
+
+![RockScript](img/approval-setup.png)
 
 #### The create-approval.rs script
 
