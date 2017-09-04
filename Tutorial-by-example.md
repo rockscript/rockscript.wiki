@@ -6,20 +6,49 @@
 
 #### The approval example setup
 
-![RockScript](../docs/examples/approvals/approval-setup.png)
+![RockScript](img/approval-setup.png)
 
-#### Starting the RockScript server
 
-Build the engine with 
+#### Installing RockScript
+
+**`rock`** is the command line tool to work with RockScript.
+
+The `rock` file is located in the root of the rockscript sources. 
+It is a bash file that starts the Java archive 
+`rockscript/target/rockscript.jar`.
+
+1) Build the `rockscript/target/rockscript.jar` with 
 
 ```
 mvn -Pizza clean install
 ```
 
+Now you can invoke the command line tool with `./rock`.  
+
+2) Add `rock` to your PATH 
+
+But it's more convenient if you add `rock` to your PATH.
+That way you don't have to type the `./` in front of `rock`. 
+
+Either add a symbolic link like this: 
+
+```
+ln -s `pwd`/rockscript/rock /usr/local/bin/rock
+```
+
+Or add the project root directory to your PATH environment 
+variable like this:
+
+```
+PATH=$PATH:`pwd`
+``` 
+
+#### Starting the RockScript server
+
 Start the RockScript server with 
 
 ```
-java -jar server/target/rockscript.jar
+rock server
 ```
 
 You should see output like this
