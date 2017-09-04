@@ -1,13 +1,8 @@
-#### [Readme / Introduction](..)
-
-#### [[Tutorial by example]]
-
-#### [[RockScript language]]
-
-#### [[RockScript API]]
-
-#### [[Activities]]
-
-#### [[Activities over HTTP]]
-
-#### [[Activities in Java]]
+1. **[[Introduction|Home]]**
+1. **[[Installation]]**
+2. **[[Tutorial by example]]**
+3. **[[RockScript language]]**
+4. **[[RockScript API]]**
+5. **[[Activities]]**
+6. **[[Activities over HTTP]]**
+7. **[[Activities in Java]]**

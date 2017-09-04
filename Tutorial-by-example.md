@@ -1,64 +1,7 @@
 #### Prerequisites
 
- * Java 8 (to run the RockScript server)
- * Maven 3.3.9 (to build the engine)
- * NodeJS 7.7.1 (to run the example)
-
-#### Installing RockScript
-
-**`rock`** is the command line interface to work with RockScript.
-
-The `rock` file is located in the root of the rockscript sources. 
-It is a bash file that needs the `rockscript/target/rockscript.jar`.
-
-1) Build the `rockscript/target/rockscript.jar` with 
-
-```
-mvn -Pizza clean install
-```
-
-Now you can invoke the command line interface using `./rock`.  
-
-2) Add `rock` to your PATH 
-
-But it's more convenient if you add `rock` to your PATH.
-That way you don't have to type the `./` in front of `rock`. 
-
-Either add a symbolic link like this: 
-
-```
-ln -s `pwd`/rockscript/rock /usr/local/bin/rock
-```
-
-Or add the project root directory to your PATH environment 
-variable like this:
-
-```
-PATH=$PATH:`pwd`
-``` 
-
-#### Starting the RockScript server
-
-Start the RockScript server with 
-
-```
-rock server
-```
-
-You should see output like this
-
-```
-59,868 INFO Server -  ____            _     ____            _       _    
-59,868 INFO Server - |  _ \ ___   ___| | __/ ___|  ___ _ __(_)_ __ | |_  
-59,869 INFO Server - | |_) / _ \ / __| |/ /\___ \ / __| '__| | '_ \| __| 
-59,869 INFO Server - |  _ < (_) | (__|   <  ___) | (__| |  | | |_) | |_  
-59,869 INFO Server - |_| \_\___/ \___|_|\_\|____/ \___|_|  |_| .__/ \__| 
-59,869 INFO Server -                                         |_|         
-00,021 INFO Server - Server started on 3652
-```
-
-_**Limitation**: Bear in mind that for now, this only has an in-memory event store.
-So each time you reboot the server, it looses all it's scripts and script executions._
+ * A running RockScript server.  See [[Getting started]] 
+ * NodeJS 7.7.1
 
 #### The approval example setup
 
