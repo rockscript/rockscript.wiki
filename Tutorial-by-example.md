@@ -6,12 +6,10 @@
 
 #### Installing RockScript
 
-
-**`rock`** is the command line tool to work with RockScript.
+**`rock`** is the command line interface to work with RockScript.
 
 The `rock` file is located in the root of the rockscript sources. 
-It is a bash file that starts the Java archive 
-`rockscript/target/rockscript.jar`.
+It is a bash file that needs the `rockscript/target/rockscript.jar`.
 
 1) Build the `rockscript/target/rockscript.jar` with 
 
@@ -19,7 +17,7 @@ It is a bash file that starts the Java archive
 mvn -Pizza clean install
 ```
 
-Now you can invoke the command line tool with `./rock`.  
+Now you can invoke the command line interface using `./rock`.  
 
 2) Add `rock` to your PATH 
 
