@@ -1,4 +1,11 @@
-![RockScript](docs/img/logo.png)
+![RockScript](img/logo.png)
+
+* [What is it?](#what-is-it)
+* [Why use it?](#why-use-it)
+* [When to use it?](#when-to-use-it)
+* [Project status](#project-status)
+* [License](#license)
+* [Thanks](#thanks)
 
 ## What is it?
 
@@ -22,6 +29,15 @@ or memory resources while it is waiting for an activity completion callback.
 So you can write reactive code without the typical callback hell or other 
 synchronization hassles as in other programming languages.   
 
+####v Alternative
+
+RockScript is an alternative for 
+
+ * [AWS step functions](https://aws.amazon.com/step-functions/)
+ * [Netflix conductor](https://github.com/Netflix/conductor)
+ * [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
+ * BPM and workflow
+
 ## Why use it?
 
 #### Resilient script execution
@@ -44,12 +60,14 @@ JSON manipulation than JavaScript.  That's why RockScript is based on
 JavaScript.  So that coding your data transformations between microservice 
 interactions becomes super easy. 
 
-#### More readable then reactive code with callbacks
+#### Improved readability
 
 Even though activities look like normal function calls, they are executed 
 asynchronous.  This means that with RockScript, you do not require any of 
 the complex synchronization constructs like callbacks, futures, promises
-to get asynchronous execution.
+to get asynchronous execution.  Those asynchronous constructs 
+in traditional programming languages make reactive code a lot harder to 
+read. 
 
 #### Full stack JavaScript
 
@@ -141,12 +159,3 @@ Thanks to [GitHub](https://github.com) for hosting the code, community and websi
 Thanks to JetBrains for their support to open source and the free [Intellij IDEA Ultimate](https://www.jetbrains.com/idea/) license.
 
 Thanks to [Travis CI](https://travis-ci.org/) for their continuous integration
-
-## Alternatives
-
-RockScript is an alternative for 
-
- * [AWS step functions](https://aws.amazon.com/step-functions/)
- * [Netflix conductor](https://github.com/Netflix/conductor)
- * [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
- * BPM and workflow
