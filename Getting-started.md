@@ -69,3 +69,5 @@ Server started on port 3652
 
 _**Limitation**: Bear in mind that for now, the server only has an in-memory event store.
 So each time you reboot the server, it looses all it's scripts and script executions._
+
+Next, take the 5 minute [[Tutorial by example]]
