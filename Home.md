@@ -92,20 +92,22 @@ you recover?  That is exactly what RockScript will do for you.
 
 #### Event driven architectures
 
-RockScript is designed to be connected with messages as well as HTTP 
-API. (This is still planned, not yet implemented).
+RockScript is designed to be connected with both an HTTP API as well as 
+message exchanges. (This is still planned, not yet implemented).
 
-TODO: Describe how RockScript has the vision of applying the Triggers and Actions 
-concepts (similar to IFTTT) to event driven microservice architectures.
+The vision is to make it easy to write small scripts are are connected 
+to events being fired in enterprise systems.  We want to make it easy to 
+establish those type of trigger connections to scripts.  This is similar to 
+the concept of triggers in [IFTTT](https://ifttt.com/) or [Zapier](https://zapier.com/)
 
-RockScript is ideal for implementing event listeners in 
-an event driven architecture.  That's because your server often needs to perform 
-multiple integration activities in response to an incoming event.  Often 
-these integrations happen over HTTP and cannot participate in a transaction.  
-If you code these integrations in other programming languages, execution is not 
-crash-proof.  So the overall system may get inconsistent if your server crashes 
-half way during the integration activities.  You also don't have a way  to 
-know which scripts have crashed and at which point they stopped.  
+#### Consistency in microservice interactions 
+
+In a microservice environment, multiple integration activities need to be performed 
+in response to one incoming event.  Often these integrations happen over HTTP and 
+cannot participate in a transaction. If you code these integrations in other programming 
+languages, execution is not crash-proof.  So the overall system may get inconsistent if 
+your server crashes half way during the integration activities.  You also don't have a way  
+to know which scripts have crashed and at which point they stopped.  
 
 RockScript ensures that script executions recover from server crashes and from 
 the stored runtime script execution state you can analyse what has happened.
