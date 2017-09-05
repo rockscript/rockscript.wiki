@@ -1,13 +1,13 @@
-#### Prerequisites
+### Prerequisites
 
  * A running RockScript server.  See [[Getting started]] 
  * NodeJS 7.7.1
 
-#### The approval example setup
+### The approval example setup
 
 ![RockScript](img/approval-setup.png)
 
-#### The create-approval.rs script
+### The create-approval.rs script
 
 In the directory `docs/examples/approvals`, look at the contents of the `create-approval.rs` script
 
@@ -64,13 +64,13 @@ like this:
 {"id":"s1"}
 ```
 
-#### The http activity worker
+### The http activity worker
 
 The `http` activity worker is built into the engine itself.  It uses a separate 
 threadpool to perform the HTTP requests.  But when executing the example script, 
 it's quite fast so you might not notice it's being executed asynchronous.
 
-#### The approval service
+### The approval service
 
 `approval-service.js` is an activity worker and a simple webapp at the same time. 
 The webapp allows a user to approve statements.  
@@ -98,7 +98,7 @@ Approval service listening on port 3000.  Point your browser to http://localhost
 Open [http://localhost:3000](http://localhost:3000)  That page refreshes itself every 
 second and shows all the approvals.  
 
-#### Running the script 
+### Running the script 
 
 Running the `create-approval.rs` that we deployed earlier can be done with the following command: 
 

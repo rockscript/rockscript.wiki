@@ -1,4 +1,4 @@
-#### Prerequisites
+### Prerequisites
 
 To run the server and the command line interface (CLI)
  * Java 8 SE JRE
@@ -7,7 +7,7 @@ To build RockScript
  * Java 8 JDK
  * Maven 3.3.9
 
-#### Build `rockscript.jar` 
+### Build rockscript.jar 
 
 Open a terminal in the root folder and run
 
@@ -29,7 +29,7 @@ You eventually should see output like
  
 That means you have successfully created `rockscript/target/rockscript.jar`
  
-#### The `rock` executable
+### The rock executable
 
 **`rock`** will be a convenient way to invoke the command line interface. It's a 
 shortcut for `java -jar rockscript/target/rockscript.jar`
@@ -47,7 +47,7 @@ variable.  And put this content in the `rock.bat`
 java -jar rockscript/target/rockscript.jar %*
 ```  
 
-#### Starting the RockScript server
+### Starting the RockScript server
 
 Start the RockScript server with 
 
