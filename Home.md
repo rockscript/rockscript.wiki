@@ -1,5 +1,7 @@
 ![RockScript](img/logo.png)
 
+## Contents of this page
+
 * [What is it?](#what-is-it)
 * [Why use it?](#why-use-it)
 * [When to use it?](#when-to-use-it)
