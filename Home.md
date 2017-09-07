@@ -3,8 +3,8 @@
 ## Contents of this page
 
 * [What is it?](#what-is-it)
+* [Use cases](#user-cases)
 * [Why use it?](#why-use-it)
-* [When to use it?](#when-to-use-it)
 * [Project status](#project-status)
 * [License](#license)
 * [Thanks](#thanks)
@@ -18,27 +18,89 @@ resumable.  Read on to learn more.
 
 #### RockScript is based on JavaScript syntax
 
-The syntax of RockScript is based on JavaScript, so it will be very familiar 
-to you.
+The syntax of RockScript is JavaScript, so it will be very familiar to you.
 
-#### RockScript adds support for long running activities
-  
-RockScript adds the notion of an [Activity](https://github.com/RockScript/server/wiki/Activities). In 
-the script, an activity looks like a function invocation but they are executed asynchronously 
-by an _Activity worker_ component.  Activities can be long running: 
-from milliseconds, to days or even months.  The script execution will not block any thread 
-or memory resources while it is waiting for an activity completion callback.
+#### RockScript adds the concept of activities
+
+RockScript adds the notion of an [Activity](https://github.com/RockScript/server/wiki/Activities). 
+
+An activity is any interaction with an external service, which presents itself 
+as a simple function call in the script.    
+
+Any operation of any API can be wrapped as an activity. Those activities are typically 
+relatively fast.  On top of those, activities can potentially be *long running*.  That's 
+because activities are executed asynchronous by the engine. 
+
+While an activity is being executed externally, the engine 
+persists the runtime state.  When the activity completes, the runtime state of the 
+script is restored and the script continues.  Long running means it doesn't matter 
+if activities take microseconds or months to complete.  No resources like threads 
+or memory are consumed while the engine is waiting.  
+
 So you can write reactive code without the typical callback hell or other 
 synchronization hassles as in other programming languages.   
 
-####v Alternative
+#### It's like...
 
-RockScript is an alternative for 
+RockScript is like [AWS step functions](https://aws.amazon.com/step-functions/) 
+but for any cloud platform.
 
- * [AWS step functions](https://aws.amazon.com/step-functions/)
- * [Netflix conductor](https://github.com/Netflix/conductor)
- * [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
- * BPM and workflow
+RockScript is like [Netflix conductor](https://github.com/Netflix/conductor) 
+but based on more common components and database
+
+RockScript is like [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
+but free and less complicated
+
+RockScript is like BPM and workflow but with a better developer experience.
+
+## Use cases
+
+#### Resilient microservice integration
+
+RockScript offers resilient microservice integration in an easy, familiar 
+scripting language.
+
+Interactions with microservices are mostly done in JSON over HTTP.
+These interactions therefor can not participate in a transaction.
+At any point during an interaction, your server or the called 
+microservice may crash.  In order to keep consistency when combining 
+multiple microservice interactions you need to keep very good track of 
+which service you started calling, which already completed.  And how will 
+you recover?  That is exactly what RockScript will do for you.
+
+#### Event driven architectures
+
+APIs are composed of the following 3 fundamental constructs: 
+
+ * Commands
+ * Queries 
+ * Events
+ 
+RockScripts are ideal to implement what has to happen when an event 
+occurs.  Typically you want to use the event as input data, send some 
+commands to other microservice APIs and do some data transformations 
+inbetween.    
+
+RockScript is designed to be connected with both an HTTP API as well as 
+message exchanges. (This is still planned, not yet implemented).
+
+The vision is to make it easy to write small scripts are are connected 
+to events being fired in enterprise systems.  We want to make it easy to 
+establish those type of trigger connections to scripts.  This is similar to 
+the concept of triggers in [IFTTT](https://ifttt.com/) or [Zapier](https://zapier.com/)
+
+#### Consistency in microservice interactions 
+
+In a microservice environment, multiple integration activities need to be performed 
+in response to one incoming event.  Often these integrations happen over HTTP and 
+cannot participate in a transaction. If you code these integrations in other programming 
+languages, execution is not crash-proof.  So the overall system may get inconsistent if 
+your server crashes half way during the integration activities.  You also don't have a way  
+to know which scripts have crashed and at which point they stopped.  
+
+RockScript ensures that script executions recover from server crashes and from 
+the stored runtime script execution state you can analyse what has happened.
+This capabilities make RockScripts a viable alternative for transactions.
 
 ## Why use it?
 
@@ -80,41 +142,6 @@ complete applications in one language.  Because JavaScript is the most
 common language, it will be easy to train and find developers so it's a 
 safe technology choice.
 
-## When to use it?
-
-#### Resilient microservice workflows
-
-Interactions with microservices are mostly done in JSON over HTTP.
-These interactions therefor can not participate in a transaction.
-At any point during an interaction, your server or the called 
-microservice may crash.  In order to keep consistency when combining 
-multiple microservice interactions you need to keep very good track of 
-which service you started calling, which already completed.  And how will 
-you recover?  That is exactly what RockScript will do for you.
-
-#### Event driven architectures
-
-RockScript is designed to be connected with both an HTTP API as well as 
-message exchanges. (This is still planned, not yet implemented).
-
-The vision is to make it easy to write small scripts are are connected 
-to events being fired in enterprise systems.  We want to make it easy to 
-establish those type of trigger connections to scripts.  This is similar to 
-the concept of triggers in [IFTTT](https://ifttt.com/) or [Zapier](https://zapier.com/)
-
-#### Consistency in microservice interactions 
-
-In a microservice environment, multiple integration activities need to be performed 
-in response to one incoming event.  Often these integrations happen over HTTP and 
-cannot participate in a transaction. If you code these integrations in other programming 
-languages, execution is not crash-proof.  So the overall system may get inconsistent if 
-your server crashes half way during the integration activities.  You also don't have a way  
-to know which scripts have crashed and at which point they stopped.  
-
-RockScript ensures that script executions recover from server crashes and from 
-the stored runtime script execution state you can analyse what has happened.
-This capabilities make RockScripts a viable alternative for transactions.
-
 ## Project status
 
 **RockScript does not offer any stability guarantees at this point.**
@@ -138,7 +165,7 @@ any question, suggestion or other feedback.  We really appreciate it.
 I'm planning to build a business model on top of RockScript.  I'm looking for
 a cofounder so if you think you have what it takes email me: mail @ tombaeyens . be  
  
-The business plan is to provide following commercial offerings on top of the 
+The plan is to provide following commercial offerings on top of the 
 open source engine:
 
 **RockScript Consulting** gets you in depth expertise to help you use RockScript 
@@ -147,14 +174,15 @@ in the best way for your project.
 **RockScript Service** is a SaaS version of the server with the UI to deploy, test, 
 continuously integrate, monitor and administer the server.
 
-**RockScript On-Premise** is an on-premise version of the SaaS product that can be installed
-on your own systems.
+**RockScript On-Premise** is an on-premise version of the SaaS product UI that can 
+be installed on your own systems.
 
 ## License
 
 The full RockScript runtime server and command line interface is Apache License V2.  
 
-The commercial web UI and SaaS version of RockScript will not be open source.
+The commercial web UI and SaaS version of RockScript will not be open source, even 
+though some parts of the SaaS UI might be free.
 
 ## Thanks
 

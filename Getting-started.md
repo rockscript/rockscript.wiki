@@ -67,7 +67,16 @@ You should see output like this
 Server started on port 3652
 ```
 
-_**Limitation**: Bear in mind that for now, the server only has an in-memory event store.
+**Limitation**: Bear in mind that for now, the server only has an in-memory event store.
 So each time you reboot the server, it looses all it's scripts and script executions._
+
+You can test your connection with the server by doing a ping like this
+
+```
+rock ping
+> GET http://localhost:3652/ping ...
+< 200 OK
+< pong
+```
 
 Next, take the 5 minute [[Tutorial by example]]

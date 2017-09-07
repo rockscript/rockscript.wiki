@@ -2,7 +2,9 @@ RockScript is based on JavaScript.
 
 More precise, it's based on ECMAScript 5.1, parsed by [this Antlr grammar](https://github.com/antlr/grammars-v4/tree/master/ecmascript).
 
-At the moment, only a very limited subset is supported.
+At the moment, only a very limited subset is supported.  The reason is that we first 
+want to validate the developer experience.  We want to make sure that we create the 
+best possible developer experience. 
 
 ### `system` variable
 The `system` variable is made available to every script.  It provides a mechanism to import activities, access the script input and (over time) other interactions with the runtime server environment.
