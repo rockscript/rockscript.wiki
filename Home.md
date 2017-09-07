@@ -22,14 +22,12 @@ The syntax of RockScript is JavaScript, so it will be very familiar to you.
 
 #### RockScript adds the concept of activities
 
-RockScript adds the notion of an [Activity](https://github.com/RockScript/server/wiki/Activities). 
-
-An activity is any interaction with an external service, which presents itself 
-as a simple function call in the script.    
+RockScript adds the notion of an *Activity*.  An activity is any interaction 
+with an external service, which presents itself as a simple function call in the script.    
 
 Any operation of any API can be wrapped as an activity. Those activities are typically 
-relatively fast.  On top of those, activities can potentially be *long running*.  That's 
-because activities are executed asynchronous by the engine. 
+relatively fast.  But on top of those, activities can potentially be *long running*.  
+For example user tasks approval, getting paid, That's because activities are executed asynchronous by the engine. 
 
 While an activity is being executed externally, the engine 
 persists the runtime state.  When the activity completes, the runtime state of the 
@@ -38,16 +36,21 @@ if activities take microseconds or months to complete.  No resources like thread
 or memory are consumed while the engine is waiting.  
 
 So you can write reactive code without the typical callback hell or other 
-synchronization hassles as in other programming languages.   
+synchronization hassles as in other programming languages.
+
+Learn more about [Activities](https://github.com/RockScript/server/wiki/Activities).   
 
 #### It's like...
 
 RockScript is like [AWS step functions](https://aws.amazon.com/step-functions/) 
 but for any cloud platform.
+
 RockScript is like [Netflix conductor](https://github.com/Netflix/conductor) 
-but based on more common components and database
+but based on more common components and database.
+
 RockScript is like [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
-but free and less complicated
+but free and less complicated.
+
 RockScript is like BPM and workflow but with a better developer experience.
 
 ## Use cases
@@ -168,11 +171,11 @@ open source engine:
 **RockScript Consulting** gets you in depth expertise to help you use RockScript 
 in the best way for your project.  
 
-**RockScript Service** is a SaaS version of the server with the UI to deploy, test, 
-continuously integrate, monitor and administer the server.
+**RockScript Service** is a serverless platform to deploy, test, monitor and 
+administer RockScripts.
 
 **RockScript On-Premise** is an on-premise version of the SaaS product UI that can 
-be installed on your own systems.
+be installed on your own servers.
 
 ## License
 
