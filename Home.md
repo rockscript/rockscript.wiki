@@ -44,13 +44,10 @@ synchronization hassles as in other programming languages.
 
 RockScript is like [AWS step functions](https://aws.amazon.com/step-functions/) 
 but for any cloud platform.
-
 RockScript is like [Netflix conductor](https://github.com/Netflix/conductor) 
 but based on more common components and database
-
 RockScript is like [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
 but free and less complicated
-
 RockScript is like BPM and workflow but with a better developer experience.
 
 ## Use cases
