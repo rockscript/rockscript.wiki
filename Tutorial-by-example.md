@@ -54,7 +54,7 @@ Before we can run the script, we have to deploy it into the RockScript server.
 Deploy `create-approval.rs` with the following command
 
 ```
-curl -X POST --data-binary @create-approval.rs localhost:3652/scripts
+rock deploy -r .
 ```
 
 The output on the console shown by curl contains the script id.  It looks something 

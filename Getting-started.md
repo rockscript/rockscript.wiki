@@ -79,4 +79,46 @@ rock ping
 < pong
 ```
 
+### Command line interface
+
+To get an overview of all the commands, just type `rock <Enter>` 
+
+```
+> rock
+Usage: rock [command] [command options]
+
+rock help [command]          | Shows help on a particular command
+rock server [server options] | Start the rockscript server
+rock ping [ping options]     | Test the connection with the server
+rock deploy [deploy options] | Deploy script files to the server
+rock start [start options]   | Starts a new script execution
+rock end [end options]       | Ends a waiting activity
+rock                         | Shows this help message
+
+More details at https://github.com/rockscript/rockscript/wiki/RockScript-API
+```
+
+To get help on a specific command, type `rock help <command>`  Eg
+
+```
+> rock help deploy
+rock deploy : Deploys script files to the server
+
+usage: rock deploy [deploy options] [file or directory]
+ -n <arg>   Script file name pattern used for scanning a directory.
+            Default is *.rs  Ignored if a file is specified. See also
+            https://docs.oracle.com/javase/tutorial/essential/regex/index.
+            html
+ -q         Quiet.  Don't show the HTTP requests to the server.
+ -r         Scan directory recursive. Default is not recursive. Ignored if
+            specified with a file.
+ -s         The server URL.  Default value is http://localhost:3652
+
+Example:
+  rock deploy -r .
+Deploys all files ending with extension .rs or .rst 
+located in the current directory or one of it's nested
+directories
+```
+
 Next, take the 5 minute [[Tutorial by example]]
