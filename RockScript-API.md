@@ -1,5 +1,3 @@
-This page explains the **command line interface** as well as the **HTTP API**.
-
 # Authentication
 
 At the moment we do not yet have any authentication. See also [Project status](https://github.com/rockscript/rockscript/wiki/Home#project-status)
@@ -28,8 +26,6 @@ Later we will add persistent storage.  If you have a preference for this to be
 built on top of the file system, database or event store, 
 [let us know why](https://github.com/rockscript/rockscript/issues/new).
 
-To learn more about deploying using the command line, type `rock help deploy <Enter>`.
-
 As an example, open a terminal in the root directory, try `rock deploy -r .`  It should 
 show output like this: 
 
@@ -50,6 +46,8 @@ Deploying ./docs/examples/approvals/create-approval.rs to http://localhost:3652 
       "version": 1,
       "text":"var http \u003d system.impo..."}
 ```
+
+To learn more about deploying using the command line, type `rock help deploy <Enter>`.
 
 Request command JSON properties:
 
@@ -125,3 +123,8 @@ Content-Type: application/json
 ```
 curl -X POST -H Content-Type:application/json -d {endActivity:{scriptId:"s1": executionId:"e98"}} localhost:3652/command
 ```
+
+# Queries
+
+## Get events of a script execution
+
