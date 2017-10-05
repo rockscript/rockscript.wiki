@@ -1,4 +1,4 @@
-![RockScript](img/logo.png)
+[![RockScript](img/logo.png)](http://rockscript.io)
 
 ## Contents of this page
 
