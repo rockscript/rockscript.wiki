@@ -17,7 +17,7 @@ Further in the script you can invoke activities like a normal function:
 yourService.yourActivity(arg0, 'arg1', localVar.arg2());
 ```
 
-Each time an activity is started, your activity worker will be called with the following HTTP request that looks like this:
+Each time an activity is started, your activity worker will be called with the following HTTP command that looks like this:
 ```
 POST http://server:port/path/{activityName}
 Content-Type: application/json
@@ -27,7 +27,7 @@ Content-Type: application/json
 }
 ```
 
-Your activity worker can respond to this request in 1 of 2 ways: 
+Your activity worker can respond to this command in 1 of 2 ways: 
 
 **1) I have received the notification to start the activity, I'll call you back when it's done.**
 
@@ -36,7 +36,7 @@ Then the response should look like this:
 ```
 200 OK
 ```
-Later, then the activity is completed, the activity worker should call back to the server with a request that looks like this:
+Later, then the activity is completed, the activity worker should call back to the server with a command that looks like this:
 ```
 POST http://RockScriptServer:port/endActivity
 Content-Type: application/json

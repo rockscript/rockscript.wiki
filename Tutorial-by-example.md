@@ -20,7 +20,7 @@ var chuckResponse = http.get({url:'http://api.icndb.com/jokes/random'});
 approvalService.approve(chuckResponse.body.value.joke);
 ```
 
-`http.get(...);` in line 4 will perform a HTTP request and makes 
+`http.get(...);` in line 4 will perform a HTTP command and makes 
 a HTTP response object available in the script.  For this particular URL,
 the response object looks like this:
 
