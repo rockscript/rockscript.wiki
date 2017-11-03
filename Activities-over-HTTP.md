@@ -12,7 +12,7 @@ Once you have that running, you can import activities from this activity worker 
 var yourService = system.import('server:port/path');
 ```
 
-Further in the scriptVersion you can invoke activities like a normal function:
+Further in the script you can invoke activities like a normal function:
 ```
 yourService.yourActivity(arg0, 'arg1', localVar.arg2());
 ```
@@ -53,7 +53,7 @@ The result is optional and can be any value.
 If the `Content-Type` is set to `application/json`, then the result is parsed as JSON and the JSON value will be made available as a JSON object.
 For any other `Content-Type`, a string is returned as the return value of the activity.
 
-**2) The activity is done, please continue the scriptVersion.**
+**2) The activity is done, please continue the script.**
 
 Then the response should look like this:
 
@@ -65,4 +65,4 @@ Content-Type: application/json
 }
 ```
 
-The activity completes, the result is passed as the return value and the scriptVersion continues.
+The activity completes, the result is passed as the return value and the script continues.

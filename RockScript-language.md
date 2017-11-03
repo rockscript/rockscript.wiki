@@ -7,7 +7,7 @@ want to validate the developer experience.  We want to make sure that we create 
 best possible developer experience. 
 
 ### `system` variable
-The `system` variable is made available to every scriptVersion.  It provides a mechanism to import activities, access the scriptVersion input and (over time) other interactions with the runtime server environment.
+The `system` variable is made available to every script.  It provides a mechanism to import activities, access the script input and (over time) other interactions with the runtime server environment.
 
 ### `system.import`
 E.g.
@@ -15,7 +15,7 @@ E.g.
 var http = system.import('rockscript.io/http');
 ```
 
-`system.import(url)` returns a scriptVersion object that exposes activities as functions.
+`system.import(url)` returns a script object that exposes activities as functions.
 
 To learn about how to add activities to the engine, see
 
@@ -24,12 +24,12 @@ To learn about how to add activities to the engine, see
 
 ### `system.input`
 
-When starting a scriptVersion, you can pass in data.  That input data 
-is made available in the scriptVersion under the `system.input` property.
+When starting a script, you can pass in data.  That input data 
+is made available in the script under the `system.input` property.
 
 An example:
 
-When starting a scriptVersion like this, 
+When starting a script like this, 
 ```
 POST http://localhost:3652/command 
 Content-Type: application/json
@@ -42,13 +42,13 @@ Content-Type: application/json
 }}
 ```
 
-You can access the countryCode in the scriptVersion like this:
+You can access the countryCode in the script like this:
 
 `var countryCode = system.input.countryCode;`
 
 ### Script
 
-Just like in JavaScript environments, the full scriptVersion text itself is considered a block and 
+Just like in JavaScript environments, the full script text itself is considered a block and 
 the list of statements are executed sequential.
 
 ### Variable declaration
