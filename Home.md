@@ -23,7 +23,7 @@ The syntax of RockScript is JavaScript, so it will be very familiar to you.
 #### RockScript adds the concept of activities
 
 RockScript adds the notion of an *Activity*.  An activity is any interaction 
-with an external service, which presents itself as a simple function call in the script.    
+with an external service, which presents itself as a simple function call in the scriptVersion.    
 
 Any operation of any API can be wrapped as an activity. Those activities are typically 
 relatively fast.  But on top of those, activities can potentially be *long running*.  
@@ -31,7 +31,7 @@ For example user tasks approval, getting paid, That's because activities are exe
 
 While an activity is being executed externally, the engine 
 persists the runtime state.  When the activity completes, the runtime state of the 
-script is restored and the script continues.  Long running means it doesn't matter 
+scriptVersion is restored and the scriptVersion continues.  Long running means it doesn't matter 
 if activities take microseconds or months to complete.  No resources like threads 
 or memory are consumed while the engine is waiting.  
 
@@ -84,9 +84,9 @@ inbetween.
 RockScript is designed to be connected with both an HTTP API as well as 
 message exchanges. (This is still planned, not yet implemented).
 
-The vision is to make it easy to write small scripts are are connected 
+The vision is to make it easy to write small scriptVersions are are connected 
 to events being fired in enterprise systems.  We want to make it easy to 
-establish those type of trigger connections to scripts.  This is similar to 
+establish those type of trigger connections to scriptVersions.  This is similar to 
 the concept of triggers in [IFTTT](https://ifttt.com/) or [Zapier](https://zapier.com/)
 
 #### Consistency in microservice interactions 
@@ -96,21 +96,21 @@ in response to one incoming event.  Often these integrations happen over HTTP an
 cannot participate in a transaction. If you code these integrations in other programming 
 languages, execution is not crash-proof.  So the overall system may get inconsistent if 
 your server crashes half way during the integration activities.  You also don't have a way  
-to know which scripts have crashed and at which point they stopped.  
+to know which scriptVersions have crashed and at which point they stopped.  
 
-RockScript ensures that script executions recover from server crashes and from 
-the stored runtime script execution state you can analyse what has happened.
+RockScript ensures that scriptVersion executions recover from server crashes and from 
+the stored runtime scriptVersion execution state you can analyse what has happened.
 This capabilities make RockScripts a viable alternative for transactions.
 
 ## Why use it?
 
-#### Resilient script execution
+#### Resilient scriptVersion execution
 
 But the cool part is that executions are resilient.  The runtime state of 
-each script execution is stored with event sourcing as the script executes.
-So script executions don't consume resources like threads and memory when 
+each scriptVersion execution is stored with event sourcing as the scriptVersion executes.
+So scriptVersion executions don't consume resources like threads and memory when 
 they are waiting for asynchronous activities to complete.  Also because 
-the script executions are stored, you can fully inspect what happened when 
+the scriptVersion executions are stored, you can fully inspect what happened when 
 something goes wrong like a server crash and even recover from the last 
 saved execution position.  It's designed so that a group of RockScript 
 servers can form a cluster.

@@ -1,4 +1,4 @@
-Here's a script that we'll create a test for:
+Here's a scriptVersion that we'll create a test for:
 
 ```javascript
 var http = system.import('rockscript.io/http'); 
@@ -7,18 +7,19 @@ var country = http
   .body.country;
 ```
 
-We deploy this script and give it the name `The Script.rs` with a HTTP POST like this:
+We deploy this scriptVersion and give it the name `The Script.rs` with a HTTP POST like this:
 
 ```
 POST localhost:3652/command
 Content-Type:application/json
-{ "deployScript": { 
+{ "saveScript": { 
     "scriptName": "The Script.rs",
-    "scriptText": "var http = system.import('rockscript.io/http'); \nvar country = http\n  .get({url: 'http://localhost:4000/ole'})\n  .body.country;"
+    "scriptText": "var http = system.import('rockscript.io/http'); \nvar country = http\n  .get({url: 'http://localhost:4000/ole'})\n  .body.country;",
+    "activate": true
 }
 ```
 
-Here's a test for the script:
+Here's a test for the scriptVersion:
 
 ```javascript
 var test = system.import('rockscript.io/test'); 
@@ -28,7 +29,7 @@ var scriptExecution = test.start({
 test.assertEquals(scriptExecution.variables.country, 'The Netherlands');
 ```
 
-We deploy this test script and give it the name `The Test.rst` with a HTTP POST like this:
+We deploy this test scriptVersion and give it the name `The Test.rst` with a HTTP POST like this:
 
 ```
 POST localhost:3652/command
@@ -59,7 +60,7 @@ Running the test suite will return the test results in JSON.
 The test results JSON is an array.  Each element has an 
 `events` array which can be considered the logs.  And 
 also if something went wrong with the test assertion or 
-with the script that was executed, there is at the end 
+with the scriptVersion that was executed, there is at the end 
 an `error` field.   
 
 ```json
@@ -183,7 +184,7 @@ an `error` field.
           "activityName": "rockscript.io/test/start",
           "result": {
             "id": "se2",
-            "script": {
+            "scriptVersion": {
               "id": "s1",
               "name": "The Script.rs",
               "text": "var http = system.import('rockscript.io/http'); \nvar country = http \n  .get({url: 'http://localhost:4000/ole'}) \n  .body.country;",
@@ -209,7 +210,7 @@ an `error` field.
           "variableName": "scriptExecution",
           "valueJson": {
             "id": "se2",
-            "script": {
+            "scriptVersion": {
               "id": "s1",
               "name": "The Script.rs",
               "text": "var http = system.import('rockscript.io/http'); \nvar country = http \n  .get({url: 'http://localhost:4000/ole'}) \n  .body.country;",
