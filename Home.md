@@ -3,8 +3,7 @@
 ## Contents of this page
 
 * [What is it?](#what-is-it)
-* [Use cases](#user-cases)
-* [Why use it?](#why-use-it)
+* [Why RockScript?](#why-rockscript)
 * [Project status](#project-status)
 * [License](#license)
 * [Thanks](#thanks)
