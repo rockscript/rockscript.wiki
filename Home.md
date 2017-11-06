@@ -11,55 +11,119 @@
 
 ## What is it?
 
-RockScript creates a new category of programming languages.  Most programming 
-languages differ in their syntax or style.  RockScript offers a different 
-execution engine that enables non-blocking waiting which is resilient and 
-resumable.  Read on to learn more.
+RockScript is an execution engine that lets you write blocking JavaScript 
+and get non-blocking, resilient execution.
 
-#### RockScript is based on JavaScript syntax
+#### RockScript is based on JavaScript
 
-The syntax of RockScript is JavaScript, so it will be very familiar to you.
+RockScript is based on JavaScript syntax, so it will be very familiar and 
+easy to learn by you and your team members.
 
-#### RockScript adds the concept of activities
+#### RockScript adds the *activity* concept
 
-RockScript adds the notion of an *Activity*.  An activity is any interaction 
-with an external service, which presents itself as a simple function call in the script.    
+The *Activity* is a key concept that simplifies non-blocking execution.
+An activity is an interaction with an external service, which presents itself 
+as a simple function call in the script.  But the RockScript engine will execute 
+the activity non-blocking.
 
-Any operation of any API can be wrapped as an activity. Those activities are typically 
-relatively fast.  But on top of those, activities can potentially be *long running*.  
-For example user tasks approval, getting paid, That's because activities are executed asynchronous by the engine. 
+Any RPC style request from a REST API, public SaaS service API or microservice 
+is a good candidate for being exposed as an activity. Other examples can be: 
 
-While an activity is being executed externally, the engine 
-persists the runtime state.  When the activity completes, the runtime state of the 
-script is restored and the script continues.  Long running means it doesn't matter 
-if activities take microseconds or months to complete.  No resources like threads 
-or memory are consumed while the engine is waiting.  
+* Approvals
+* Creating a report
+* Adding a row to a spreadsheet
 
-So you can write reactive code without the typical callback hell or other 
-synchronization hassles as in other programming languages.
+An *Activity worker* is responsible for executing the activity.  An activity worker 
+is a separate component that is responsible for executing certain activities.  When 
+an activity is invoked, the engine asks the activity worker to execute the activity.
+Then engine will then wait for a callback from the activity worker before to continue
+executing the script.
+
+You can write activity workers in any language and it's really easy to use them 
+from within a script.  We'll build up a library of activity workers so 
+that you can use most common API's without writing your own activity worker. 
+
+Details like authentication, error handling, retries, timeouts, monitoring are 
+handled inside the activity worker.  The goal is that RockScript scripts contain 
+readable business logic: Invocations to external services and the data transformations 
+between them.  While the activity worker contains all the non functional code related 
+to the communication with the external service.  
+
+Activities can potentially be *long running*.  Because activities are non-blocking and 
+RockScript persists script executions with event sourcing, it doesn't matter if activities 
+take milliseconds, hours, days or even months.  So the scope of an activity is flexible.
+It can be as small as eg a single HTTP request. Or it can be as large as eg booking a trip, 
+which can include requests, human approvals and multiple interactions with backend systems
+which are all executed by the activity worker as part of one activity.  The resulting 
+advantage is that you have great freedom in how small or large you want to define your 
+activities.  
 
 Learn more about [Activities](https://github.com/RockScript/server/wiki/Activities).   
 
-#### It's like...
+#### Alternatives
 
-RockScript is like [AWS step functions](https://aws.amazon.com/step-functions/) 
-but for any cloud platform.
+The most used alternative is message queues.  This is a lower level solution that requires 
+you to cut your code into pieces and tie your code-pieces together with with message 
+queues and configuration of that infrastructure.  It gets really hard to distill the 
+business logic from all those fragments and configurations.  RockScript let's you 
+write scripts at a higher business logic level and activity workers are a more elegant 
+approach to breaking down the lower level communication details. 
 
-RockScript is like [Netflix conductor](https://github.com/Netflix/conductor) 
-but based on more common components and database.
+Other solutions on the same level as RockScript are  
+[AWS step functions](https://aws.amazon.com/step-functions/), 
+[Uber Cadence](https://github.com/uber/cadence) and 
+[Netflix conductor](https://github.com/Netflix/conductor).
 
-RockScript is like [Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/)
-but free and less complicated.
+All these alternatives are based on tasks, which are similar to our activities. But there 
+is an important difference related to coding the execution flow between these activities.  
+In RockScript, the control flow is defined in the script itself.  This means constructs 
+like `if (condition) {...} else {...}`, `for (loop) {...}` and blocks implying sequential 
+execution.  The script, written in JavaScript syntax contains the activity invocations as 
+well as the control flow logic between the activities.
 
-RockScript is like BPM and workflow but with a better developer experience.
+In AWS Step Functions and Uber Cadence the logic between the activities has to be 
+implemented in the form of callbacks.  Each time an activity is finished, those engines will 
+call out to a workflow callback that has to calculate the next activity.  So in these 
+solutions you don't have an overview.  While you can code that logic in any language as well,
+you have to cut up your code in pieces.  This way it's harder to see the overview of 
+how tasks are connected and what transformation logic is done inbetween.
 
-## Use cases
+Other similar alternative technologies are 
+[Microsoft logic apps](https://azure.microsoft.com/en-us/services/logic-apps/), 
+BPM and workflow.
 
-#### Resilient microservice integration
+## Why RockScript
 
-RockScript offers resilient microservice integration in an easy, familiar 
-scripting language.
+#### Write blocking code, get non-blocking execution
 
+With asynchronous messaging, you're forced to cut up your code in pieces and 
+connect the code-pieces with message queues, configuration and infrastructure. 
+It can be a real challenge to read or debug code like that.
+
+Activities package an interaction with an external system as a simple function 
+invocation. Activity invocations look like normal function invocations.  They are 
+familiar and simple to read.  But unlike other programming languages, the RockScript 
+engine can execute those activity invocations non-blocking.
+
+With RockScript, it's much easier to keep the overview.  The script contains the 
+essence of the business logic.  All the communication details are 
+handled by the activity workers.  Because those details are extracted from the 
+script, it's orders of magnitude easier to read, write and maintain compared to 
+messages and message handlers.  
+
+RockScript lets you use a style of coding that is familiar to all developers.
+So it's a safe choice in larger teams or teams where churn can be expected. 
+
+#### Resilient script execution 
+
+RockScript is ideal to combine multiple HTTP interactions in a script.
+Script execution is persisted with event sourcing.  RockScript keeps 
+track of which interactions have started and which have completed.  
+Even if the RockScript server crashes, the engine can recover from 
+where the execution stops.  So RockScript can be an alternative for 
+transactions and ensure that once a script is started, it 
+eventually completes and ensures that all interactions are performed.  
+ 
 Interactions with microservices are mostly done in JSON over HTTP.
 These interactions therefor can not participate in a transaction.
 At any point during an interaction, your server or the called 
@@ -68,52 +132,15 @@ multiple microservice interactions you need to keep very good track of
 which service you started calling, which already completed.  And how will 
 you recover?  That is exactly what RockScript will do for you.
 
-#### Event driven architectures
+Even when your own RockScript server crashes, the RockScript engine is able to 
+recover from its persisted execution state it can resume from where the crashed 
+execution stopped. 
 
-APIs are composed of the following 3 fundamental constructs: 
-
- * Commands
- * Queries 
- * Events
+Because the script executions are stored with event sourcing, you can really inspect 
+what happened after the script execution was finished.  So event on production
+you get [a debugger like inspection tool](http://rockscript.io/products/#webui) 
+to see exactly what happened. 
  
-RockScripts are ideal to implement what has to happen when an event 
-occurs.  Typically you want to use the event as input data, send some 
-commands to other microservice APIs and do some data transformations 
-inbetween.    
-
-RockScript is designed to be connected with both an HTTP API as well as 
-message exchanges. (This is still planned, not yet implemented).
-
-The vision is to make it easy to write small scripts are are connected 
-to events being fired in enterprise systems.  We want to make it easy to 
-establish those type of trigger connections to scripts.  This is similar to 
-the concept of triggers in [IFTTT](https://ifttt.com/) or [Zapier](https://zapier.com/)
-
-#### Consistency in microservice interactions 
-
-In a microservice environment, multiple integration activities need to be performed 
-in response to one incoming event.  Often these integrations happen over HTTP and 
-cannot participate in a transaction. If you code these integrations in other programming 
-languages, execution is not crash-proof.  So the overall system may get inconsistent if 
-your server crashes half way during the integration activities.  You also don't have a way  
-to know which scripts have crashed and at which point they stopped.  
-
-RockScript ensures that script executions recover from server crashes and from 
-the stored runtime script execution state you can analyse what has happened.
-This capabilities make RockScripts a viable alternative for transactions.
-
-## Why use it?
-
-#### Resilient script execution
-
-But the cool part is that executions are resilient.  The runtime state of 
-each script execution is stored with event sourcing as the script executes.
-So script executions don't consume resources like threads and memory when 
-they are waiting for asynchronous activities to complete.  Also because 
-the script executions are stored, you can fully inspect what happened when 
-something goes wrong like a server crash and even recover from the last 
-saved execution position.  It's designed so that a group of RockScript 
-servers can form a cluster.
 
 #### Juggle with JSON
 
@@ -123,24 +150,6 @@ interactions are based on JSON. There is no better language to deal with
 JSON manipulation than JavaScript.  That's why RockScript is based on 
 JavaScript.  So that coding your data transformations between microservice 
 interactions becomes super easy. 
-
-#### Improved readability
-
-Even though activities look like normal function calls, they are executed 
-asynchronous.  This means that with RockScript, you do not require any of 
-the complex synchronization constructs like callbacks, futures, promises
-to get asynchronous execution.  Those asynchronous constructs 
-in traditional programming languages make reactive code a lot harder to 
-read. 
-
-#### Full stack JavaScript
-
-There are already solutions for writing JavaScript frontend and backend.
-  
-RockScript adds a crucial integration component so that developers can deliver 
-complete applications in one language.  Because JavaScript is the most 
-common language, it will be easy to train and find developers so it's a 
-safe technology choice.
 
 ## Project status
 
