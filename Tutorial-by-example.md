@@ -33,7 +33,7 @@ the response object looks like this:
   "body": {
     "type": "success",
     "value": {
-      "joke":"When God said, &quot;let there be light&quot;, Chuck Norris said, &quot;say 'please'.&quot;",
+      "joke":"...a Chuck Norris joke...",
       "other": "irrelevant properties"
     }
   }
