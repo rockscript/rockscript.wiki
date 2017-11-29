@@ -73,7 +73,7 @@ Or a combination of the above like eg
 ```
 variableName.propertyName(arg0, arg1)['field'].anotherPropertyName;
 ```
-Note that for function/activity invocations, any number of args is allowed.
+Note that for function/serviceFunction invocations, any number of args is allowed.
 
 #### Literal expressions
 

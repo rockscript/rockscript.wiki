@@ -64,20 +64,20 @@ like this:
 {"id":"s1"}
 ```
 
-### The http activity worker
+### The http serviceFunction worker
 
-The `http` activity worker is built into the engine itself.  It uses a separate 
+The `http` serviceFunction worker is built into the engine itself.  It uses a separate 
 threadpool to perform the HTTP requests.  But when executing the example script, 
 it's quite fast so you might not notice it's being executed asynchronous.
 
 ### The approval service
 
-`approval-service.js` is an activity worker and a simple webapp at the same time. 
+`approval-service.js` is an serviceFunction worker and a simple webapp at the same time. 
 The webapp allows a user to approve statements.  
 
 The approval service demonstrates:  
 
-  1) That you can make activity worker available over http
+  1) That you can make serviceFunction worker available over http
   2) That activities can take a long time to complete
 
 The script adds a statement to the service for approval.  And the approval ends when 
@@ -110,7 +110,7 @@ This assumes that the id of the deployed script was `s1`.  In case you redeploy 
 other scripts, use the script id as returned from the script deployment.
 
 You will see in the logs of the server that the script will be executed up till the approval
-activity is started.  The last line will show that the approval activity is waiting.
+serviceFunction is started.  The last line will show that the approval serviceFunction is waiting.
 
 On the approval webapp, you will now see a new statement appear with an 'Approve' button 
 next to it.

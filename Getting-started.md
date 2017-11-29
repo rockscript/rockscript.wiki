@@ -92,7 +92,7 @@ rock server [server options] | Start the rockscript server
 rock ping [ping options]     | Test the connection with the server
 rock deploy [deploy options] | Deploy script files to the server
 rock start [start options]   | Starts a new script execution
-rock end [end options]       | Ends a waiting activity
+rock end [end options]       | Ends a waiting serviceFunction
 rock                         | Shows this help message
 
 More details at https://github.com/rockscript/rockscript/wiki/RockScript-API

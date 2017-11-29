@@ -18,42 +18,42 @@ and get non-blocking, resilient execution.
 RockScript is based on JavaScript syntax, so it will be very familiar and 
 easy to learn by you and your team members.
 
-#### RockScript adds the *activity* concept
+#### RockScript adds the *serviceFunction* concept
 
 The *Activity* is a key concept that simplifies non-blocking execution.
-An activity is an interaction with an external service, which presents itself 
+An serviceFunction is an interaction with an external service, which presents itself 
 as a simple function call in the script.  But the RockScript engine will execute 
-the activity non-blocking.
+the serviceFunction non-blocking.
 
 Any RPC style request from a REST API, public SaaS service API or microservice 
-is a good candidate for being exposed as an activity. Other examples can be: 
+is a good candidate for being exposed as an serviceFunction. Other examples can be: 
 
 * Approvals
 * Creating a report
 * Adding a row to a spreadsheet
 
-An *Activity worker* is responsible for executing the activity.  An activity worker 
+An *Activity worker* is responsible for executing the serviceFunction.  An serviceFunction worker 
 is a separate component that is responsible for executing certain activities.  When 
-an activity is invoked, the engine asks the activity worker to execute the activity.
-Then engine will then wait for a callback from the activity worker before to continue
+an serviceFunction is invoked, the engine asks the serviceFunction worker to execute the serviceFunction.
+Then engine will then wait for a callback from the serviceFunction worker before to continue
 executing the script.
 
-You can write activity workers in any language and it's really easy to use them 
-from within a script.  We'll build up a library of activity workers so 
-that you can use most common API's without writing your own activity worker. 
+You can write serviceFunction workers in any language and it's really easy to use them 
+from within a script.  We'll build up a library of serviceFunction workers so 
+that you can use most common API's without writing your own serviceFunction worker. 
 
 Details like authentication, error handling, retries, timeouts, monitoring are 
-handled inside the activity worker.  The goal is that RockScript scripts contain 
+handled inside the serviceFunction worker.  The goal is that RockScript scripts contain 
 readable business logic: Invocations to external services and the data transformations 
-between them.  While the activity worker contains all the non functional code related 
+between them.  While the serviceFunction worker contains all the non functional code related 
 to the communication with the external service.  
 
 Activities can potentially be *long running*.  Because activities are non-blocking and 
 RockScript persists script executions with event sourcing, it doesn't matter if activities 
-take milliseconds, hours, days or even months.  So the scope of an activity is flexible.
+take milliseconds, hours, days or even months.  So the scope of an serviceFunction is flexible.
 It can be as small as eg a single HTTP request. Or it can be as large as eg booking a trip, 
 which can include requests, human approvals and multiple interactions with backend systems
-which are all executed by the activity worker as part of one activity.  The resulting 
+which are all executed by the serviceFunction worker as part of one serviceFunction.  The resulting 
 advantage is that you have great freedom in how small or large you want to define your 
 activities.  
 
@@ -65,7 +65,7 @@ The most used alternative is message queues.  This is a lower level solution tha
 you to cut your code into pieces and tie your code-pieces together with with message 
 queues and configuration of that infrastructure.  It gets really hard to distill the 
 business logic from all those fragments and configurations.  RockScript let's you 
-write scripts at a higher business logic level and activity workers are a more elegant 
+write scripts at a higher business logic level and serviceFunction workers are a more elegant 
 approach to breaking down the lower level communication details. 
 
 Other solutions on the same level as RockScript are  
@@ -77,12 +77,12 @@ All these alternatives are based on tasks, which are similar to our activities. 
 is an important difference related to coding the execution flow between these activities.  
 In RockScript, the control flow is defined in the script itself.  This means constructs 
 like `if (condition) {...} else {...}`, `for (loop) {...}` and blocks implying sequential 
-execution.  The script, written in JavaScript syntax contains the activity invocations as 
+execution.  The script, written in JavaScript syntax contains the serviceFunction invocations as 
 well as the control flow logic between the activities.
 
 In AWS Step Functions and Uber Cadence the logic between the activities has to be 
-implemented in the form of callbacks.  Each time an activity is finished, those engines will 
-call out to a workflow callback that has to calculate the next activity.  So in these 
+implemented in the form of callbacks.  Each time an serviceFunction is finished, those engines will 
+call out to a workflow callback that has to calculate the next serviceFunction.  So in these 
 solutions you don't have an overview.  While you can code that logic in any language as well,
 you have to cut up your code in pieces.  This way it's harder to see the overview of 
 how tasks are connected and what transformation logic is done inbetween.
@@ -102,11 +102,11 @@ It can be a real challenge to read or debug code like that.
 Activities package an interaction with an external system as a simple function 
 invocation. Activity invocations look like normal function invocations.  They are 
 familiar and simple to read.  But unlike other programming languages, the RockScript 
-engine can execute those activity invocations non-blocking.
+engine can execute those serviceFunction invocations non-blocking.
 
 With RockScript, it's much easier to keep the overview.  The script contains the 
 essence of the business logic.  All the communication details are 
-handled by the activity workers.  Because those details are extracted from the 
+handled by the serviceFunction workers.  Because those details are extracted from the 
 script, it's orders of magnitude easier to read, write and maintain compared to 
 messages and message handlers.  
 
